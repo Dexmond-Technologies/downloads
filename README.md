@@ -6,15 +6,29 @@ Official release index and SHA-256 integrity instructions for Dexmond Technologi
 
 | Product | Version | Stage | Platforms | GitHub Release | Checksum Manifest |
 | --- | --- | --- | --- | --- | --- |
-| **Dexmond MIE** | `v1.0.1` | Public Release (unsigned builds) | Windows (`.exe`), Linux (`.deb`, `.tar.gz`) | [Dexmond-Technologies/MIE `v1.0.1`](https://github.com/Dexmond-Technologies/MIE/releases/tag/v1.0.1) | `SHA256SUMS` |
+| **Dexmond MIE** | `v1.1.0` | Public Release (unsigned builds) | Windows (`.exe`), Linux (`.deb`, `.tar.gz`), Homebrew (Linux), Docker/GHCR | [Dexmond-Technologies/MIE `v1.1.0`](https://github.com/Dexmond-Technologies/MIE/releases/tag/v1.1.0) | `SHA256SUMS` |
 | **Dexmond Data Guardian** | `v1.0.0-rc1` | Pre-Release / Test Build (unsigned & self-signed test builds) | Windows (`.exe`, `.zip`) | [Dexmond-Technologies/dataguardian `v1.0.0-rc1`](https://github.com/Dexmond-Technologies/dataguardian/releases/tag/v1.0.0-rc1) | `SHA256SUMS` |
 | **Dexmond StealthDrive** | `v1.1.0-rc1` | Pre-Release / Test Build (test builds) | Windows (`.exe`, `.msi`), Linux (`.AppImage`, `.deb`) | [Dexmond-Technologies/stealthdrive `v1.1.0-rc1`](https://github.com/Dexmond-Technologies/stealthdrive/releases/tag/v1.1.0-rc1) | `SHA256SUMS` |
 | **CypherNight** | `v3.2.0-rc1` | Pre-Release / Test Build (unsigned & self-signed test builds) | Windows (`.exe`), Linux (`.AppImage`, `.deb`), Android (`.aab`) | [Dexmond-Technologies/Cyphernight `v3.2.0-rc1`](https://github.com/Dexmond-Technologies/Cyphernight/releases/tag/v3.2.0-rc1) | `SHA256SUMS.txt` |
 
 > **Release Access & Signing Notice**
-> - **Dexmond MIE `v1.0.1`** is publicly accessible. Current Windows and Linux installers are unsigned builds.
-> - **RC1 pre-releases** (Data Guardian, StealthDrive, CypherNight) are internal/preview test builds hosted in their respective repositories (authorized repository access is required until general-availability installers are published directly in this repository).
+> - **Dexmond MIE `v1.1.0`** is publicly accessible. Current Windows and Linux installers are unsigned builds.
+> - **RC1 pre-releases** (Data Guardian, StealthDrive, CypherNight) are internal/preview test builds hosted in their respective repositories (authorized repository access is required until post-ceremony general-availability installers are published directly in this repository; see [`POST_CEREMONY_GA_CHECKLIST.md`](./POST_CEREMONY_GA_CHECKLIST.md)).
 > - Always inspect the filename and check the SHA-256 digest before running any installer.
+
+---
+
+## Dexmond MIE `v1.1.0` Published SHA-256 Checksums
+
+Verified against the live [`Dexmond-Technologies/MIE` `v1.1.0` `SHA256SUMS`](https://github.com/Dexmond-Technologies/MIE/releases/download/v1.1.0/SHA256SUMS) manifest:
+
+```text
+7d66e1702341345c32e57e86d720133238831a5fe6781f6781c3d530f0d006fe  Dexmond-MIE-Setup-1.1.0-b6a7269-windows-x64-UNSIGNED.exe
+3423a2a4fd3931e2bfff1c3c2bb817ec00357fc972c1a9bbfb2131be02c140ee  dexmond-mie_1.1.0+gitb6a7269.UNSIGNED-1_amd64.deb
+643c0ee94adb7325aab8715ce0fdc6a1c183a5f63eb77b115b6eb550fe4290e6  dexmond-mie-1.1.0-b6a7269-linux-x64-UNSIGNED.tar.gz
+423766ee6a8d9a8b4fa5f90003fc4dfc980708475e7f5d95db9dad594eb583ef  STAGED_SHA256SUMS-windows.txt
+4ba58b460194cf15e42424c60a70864737ef1838a664df1669dc6f7367f7be19  STAGED_SHA256SUMS-linux.txt
+```
 
 ---
 
