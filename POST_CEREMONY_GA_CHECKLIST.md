@@ -96,7 +96,7 @@ dotnet publish DataGuardian/DataGuardian.csproj `
   -o publish/win-x64
 
 # 4. Authenticode-sign application binary and installer with production EV/OV certificate
-signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /sha1 <CERT_THUMBPRINT> publish/win-x64/DataGuardian.exe
+signtool sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 /sha1 <CERT_THUMBPRINT> publish/win-x64/DataGuardian.exe
 signtool verify /pa /v publish/win-x64/DataGuardian.exe
 
 # 5. Package GA installer/archive, sign installer, and generate SHA256SUMS + .sha256 sidecars
@@ -141,13 +141,15 @@ npx tauri build --bundles deb,appimage
 # signtool verify /pa /v src-tauri/target/release/bundle/nsis/*.exe
 # signtool verify /pa /v src-tauri/target/release/bundle/msi/*.msi
 
-# 4. Collect bundle artifacts and generate SHA256SUMS + .sha256 sidecars
+# 4. Collect bundle artifacts and generate SHA256SUMS + .sha256 sidecars (explicit globs; never self-hash SHA256SUMS)
 mkdir -p release-artifacts
 cp src-tauri/target/release/bundle/deb/*.deb release-artifacts/ 2>/dev/null || true
 cp src-tauri/target/release/bundle/appimage/*.AppImage release-artifacts/ 2>/dev/null || true
 cd release-artifacts
-sha256sum * | tee SHA256SUMS
-for f in *.deb *.AppImage *.exe *.msi; do [ -f "$f" ] && sha256sum "$f" > "${f}.sha256"; done
+shopt -s nullglob
+artifacts=(*.deb *.AppImage *.exe *.msi)
+sha256sum "${artifacts[@]}" > SHA256SUMS
+for f in "${artifacts[@]}"; do sha256sum "$f" > "${f}.sha256"; done
 sha256sum -c SHA256SUMS
 ```
 
@@ -157,11 +159,15 @@ sha256sum -c SHA256SUMS
 
 Before publishing any GA release to `Dexmond-Technologies/downloads`:
 
-1. Verify every artifact directory with the unified pre-release verifier:
+1. Produce a detached offline **Ed25519** signature over `SHA256SUMS` (`SHA256SUMS.sig`, or `SHA256SUMS.txt.sig` for CypherNight) using the offline release-signing key (never stored on GitHub Actions or build runners) so Linux `.deb`/`.AppImage`/`.tar.gz` artifacts and manifests are cryptographically authenticated independently of the GitHub Release trust boundary.
+2. Verify every artifact directory, ceremony pin, checklist hygiene, and detached manifest signature with the unified pre-release verifier:
    ```bash
    python3 scripts/verify_release_bundle.py \
      --bundle-dir <path-to-release-artifacts> \
-     --check-ceremony
+     --check-ceremony \
+     --check-checklist POST_CEREMONY_GA_CHECKLIST.md \
+     --verify-signature \
+     --pubkey <path-to-release-signing-ed25519.pub.pem>
    ```
-2. Confirm clean cold-start install and offline licence verification on a clean VM (no "TEST BUILD" banner present).
-3. Publish the GitHub Release with `SHA256SUMS` (or `SHA256SUMS.txt`) and update `README.md` in `Dexmond-Technologies/downloads` with the GA version tag and verified digests.
+3. Confirm clean cold-start install and offline licence verification on a clean VM (no "TEST BUILD" banner present).
+4. Publish the GitHub Release with `SHA256SUMS` (or `SHA256SUMS.txt`) and its detached `.sig` file, and update `README.md` in `Dexmond-Technologies/downloads` with the GA version tag, verified digests, and pinned public key fingerprint.
