@@ -67,6 +67,21 @@ Get-Content .\SHA256SUMS
 
 Confirm the hexadecimal `Hash` output matches the entry in `SHA256SUMS` (comparison is case-insensitive).
 
+### Automated Bundle & Detached Manifest Signature Verification (Post-Ceremony GA)
+
+Post-ceremony GA releases publish a detached offline Ed25519 signature (`SHA256SUMS.sig` / `SHA256SUMS.txt.sig`) alongside the checksum manifest so Windows, Linux, and macOS artifacts are verified against an independent offline key boundary rather than relying solely on GitHub Release hosting.
+
+Use the included verifier script to check digests, reject unindexed or symlinked files, and validate the detached signature:
+
+```bash
+python3 scripts/verify_release_bundle.py \
+  --bundle-dir ./downloaded-release \
+  --verify-signature \
+  --pubkey ./dexmond-release-signing-ed25519.pub.pem
+```
+
+> **Unsigned Pre-GA Notice:** `Dexmond MIE v1.1.0` and `*-rc1` preview builds are unsigned; always compare their SHA-256 digests directly against the pinned table above before executing any installer.
+
 ---
 
 ## Support & Security Reporting
